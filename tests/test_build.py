@@ -79,6 +79,8 @@ class BuildTest(unittest.TestCase):
                 html = (output / "index.html").read_text(encoding="utf-8")
                 self.assertIn(f'href="{base_path}projects/"', html)
                 self.assertIn("Building what", html)
+                self.assertIn('<span class="brand-mark">LDH<span>.</span></span>', html)
+                self.assertIn('<div class="art-center"><span>LDH</span>', html)
                 self.assertIn("healthcare, life sciences, and governed AI", html)
                 self.assertIn("Chief Architect and CTO", html)
                 cases = [html.index(f'href="{base_path}projects/{id}/"') for id in ("clinical-intelligence", "agentic-systems", "tilda", "ibm-commerce")]

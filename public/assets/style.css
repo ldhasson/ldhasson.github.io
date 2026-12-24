@@ -16,3 +16,4 @@
 .asset-meta{color:#b2c4dd}.asset-meta>span:not(.status){color:#829ab8}.site-footer{background:#091322}.footer-bottom{color:#9baec8}
 /* Teal text highlights against the navy palette. */
 .brand-mark span,.footer-name span,.accent,.main-nav a:hover,.footer-links a:hover,.nav-contact span,.eyebrow,h1 em,h2 em,.text-button span,.inline-link span,.art-center small,.card-number,.card-arrow,.inline-link:hover,.topic-card>span,.topic-card b,.back-link:hover,.timeline strong,.asset-row h3 a:hover,.row-arrow,.library-nav a:hover,.patent-related>span,.patent-source a,.orbit-one .art-label{color:var(--text-accent)}
+.art-center span{font-size:clamp(24px,8vw,38px)}
