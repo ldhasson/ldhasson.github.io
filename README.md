@@ -16,7 +16,7 @@ Run the automated checks with `python C:\Projects\repos\ldhasson.github.io\tests
 
 ## Content
 
-`data/portfolio.json` is the **public-only** content registry. Edit records there; the schema is in `schemas/portfolio.schema.json`. Each asset needs a stable ID, type, title, topics and either a source URL or `"status": "in-progress"`. Patent topic labels and unresolved records are shown as in progress. IDs form public URLs: retain them after publication or arrange redirects on the host. Case-study bodies use Markdown; raw HTML is escaped. Templates and CSS are in `templates/` and `static/`.
+`data/portfolio.json` is the **public-only** content registry. Edit records there; the schema is in `schemas/portfolio.schema.json`. Each asset needs a stable ID, type, title, topics and either a source URL or `"status": "in-progress"`. Patents require a source URL, a source-checked summary and a `patentGroups` array containing one or more of `ecommerce`, `workflows`, `search` and `web`; a record appears in every group assigned to it. Patent names link directly to their sources. The old patent detail URLs automatically redirect to the first assigned group, so keep IDs and the first group stable or arrange redirects on the host. Patent topic labels and unresolved records remain marked in progress. Case-study bodies use Markdown; raw HTML is escaped. Templates and CSS are in `templates/` and `static/`.
 
 Generated output includes HTML, CSS, sitemap, robots instructions, Atom feed, a public JSON asset index and `.nojekyll`. The supplied portrait is loaded from GitHub; no JavaScript is needed. The site intentionally provides no résumé download.
 

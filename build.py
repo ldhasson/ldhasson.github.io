@@ -20,6 +20,11 @@ from markupsafe import Markup
 ROOT = Path(__file__).resolve().parent
 LABELS = {"publication": "Publications", "patent": "Patents", "talk": "Talks & demos", "writing": "Writing", "open-source": "Open source", "reference": "References"}
 ROUTES = {"publication": "publications/", "patent": "patents/", "talk": "talks/", "writing": "writing/", "open-source": "open-source/", "reference": "references/"}
+PATENT_GROUPS = (("ecommerce", "eCommerce"), ("workflows", "Workflows & BPM"), ("search", "Search"), ("web", "Web"))
+HOME_CASE_LABELS = {"clinical-intelligence": "CAPSICOHEALTH / HEALTHCARE & LIFE SCIENCES", "agentic-systems": "CAPSENSA / AI GOVERNANCE & COMPLIANCE", "tilda": "DATA ARCHITECTURE", "ibm-commerce": "ENTERPRISE SYSTEMS"}
+HOME_CASE_SUMMARIES = {"agentic-systems": "Capabilities-first AI, security and compliance-focused automation for regulated environments."}
+HOME_CASE_PRIORITY = ("clinical-intelligence", "agentic-systems")
+HOME_TOPIC_PRIORITY = ("clinical-ai", "agentic-ai")
 
 
 class Links(HTMLParser):
@@ -63,6 +68,14 @@ def load_data():
     return data
 
 
+def prioritize(items, ids):
+    by_id = {item["id"]: item for item in items}
+    missing = set(ids) - by_id.keys()
+    if missing:
+        raise ValueError(f"Missing homepage priorities: {', '.join(sorted(missing))}")
+    return [by_id[id] for id in ids] + [item for item in items if item["id"] not in ids]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", default="https://ldhasson.github.io", help="Public origin, without a path")
@@ -84,8 +97,10 @@ def main():
     assets = {asset["id"]: asset for asset in data["assets"]}
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html", "xml"]), undefined=StrictUndefined)
     template = env.get_template("page.html")
+    redirect_template = env.get_template("redirect.html")
     link = lambda path: args.base_path + path.lstrip("/")
     pages = {}
+    redirects = {}
 
     def page(route, title, description, kind, **context):
         if route in pages:
@@ -99,7 +114,7 @@ def main():
         ]}
         pages[route] = template.render(title=title, description=description, canonical=canonical, structured=structured, profile=profile, link=link, labels=LABELS, category_routes=ROUTES, kind=kind, **context)
 
-    page("", profile["name"], profile["description"], "home", cases=data["caseStudies"], topics=data["topics"])
+    page("", profile["name"], profile["description"], "home", cases=prioritize(data["caseStudies"], HOME_CASE_PRIORITY), topics=prioritize(data["topics"], HOME_TOPIC_PRIORITY), home_case_labels=HOME_CASE_LABELS, home_case_summaries=HOME_CASE_SUMMARIES)
     page("about/", "About", "The career and approach of engineer and architect Laurent Hasson.", "about")
     page("contact/", "Contact", "Connect with Laurent Hasson about engineering, architecture and collaboration.", "contact")
     page("projects/", "Selected work", "Architectural case studies in data, AI, healthcare and commerce.", "projects", cases=data["caseStudies"])
@@ -112,13 +127,31 @@ def main():
         page(f"topics/{topic['id']}/", topic["title"], topic["description"], "topic", item=topic, cases=[case for case in data["caseStudies"] if topic["id"] in case["topics"]], items=[item for item in data["assets"] if topic["id"] in item["topics"]])
     page("evidence/", "The library", "A source-linked catalog of research, writing, patents, talks and software.", "library", heading="All records", items=data["assets"])
     for kind, label in LABELS.items():
-        page(ROUTES[kind], label, f"Explore {label.lower()} in Laurent Hasson's technical portfolio.", "library", heading=label, items=[item for item in data["assets"] if item["type"] == kind])
+        items = [item for item in data["assets"] if item["type"] == kind]
+        patent_groups = []
+        if kind == "patent":
+            for group_id, title in PATENT_GROUPS:
+                group_items = [item for item in items if group_id in item["patentGroups"]]
+                group_ids = {item["id"] for item in group_items}
+                group_topics = {topic for item in group_items for topic in item["topics"]}
+                patent_groups.append({"id": group_id, "title": title, "items": group_items,
+                                      "topics": [topic for topic in data["topics"] if topic["id"] in group_topics],
+                                      "cases": [case for case in data["caseStudies"] if group_ids.intersection(case["related"])]})
+        page(ROUTES[kind], label, f"Explore {label.lower()} in Laurent Hasson's technical portfolio.", "library", heading=label, items=items, patent_groups=patent_groups)
     for item in data["assets"]:
-        page(f"evidence/{item['id']}/", item["title"], item.get("summary") or f"{LABELS[item['type']]} in Laurent Hasson's technical portfolio.", "asset", item=item, item_topics=[topics[id] for id in item["topics"]], related_cases=[case for case in data["caseStudies"] if item["id"] in case["related"]])
+        route = f"evidence/{item['id']}/"
+        if item["type"] == "patent":
+            target = link(f"patents/#patents-{item['patentGroups'][0]}-{item['id']}")
+            redirects[route] = redirect_template.render(target=target, canonical=base + link("patents/"))
+        else:
+            page(route, item["title"], item.get("summary") or f"{LABELS[item['type']]} in Laurent Hasson's technical portfolio.", "asset", item=item, item_topics=[topics[id] for id in item["topics"]], related_cases=[case for case in data["caseStudies"] if item["id"] in case["related"]])
+
+    if pages.keys() & redirects.keys():
+        raise ValueError("A redirect conflicts with a public page")
 
     with tempfile.TemporaryDirectory(prefix="portfolio-build-") as temp:
         staging = Path(temp)
-        for route, content in pages.items():
+        for route, content in (pages | redirects).items():
             destination = staging / route / "index.html"
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_text(content, encoding="utf-8")
@@ -180,7 +213,7 @@ def main():
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(staging / name, target)
         manifest_path.write_text(json.dumps(generated, indent=2) + "\n", encoding="utf-8")
-    print(f"Built {len(pages)} pages and validated internal links in {output}")
+    print(f"Built {len(pages)} pages and {len(redirects)} redirects; validated internal links in {output}")
 
 
 if __name__ == "__main__":
