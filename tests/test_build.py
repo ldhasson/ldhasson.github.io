@@ -1,4 +1,5 @@
 import json
+import importlib.util
 import re
 import subprocess
 import sys
@@ -7,6 +8,7 @@ import unittest
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlparse
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +20,7 @@ class Metadata(HTMLParser):
         self.capture = False
         self.json_ld = []
         self.descriptions = []
+        self.anchors = []
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
@@ -25,6 +28,8 @@ class Metadata(HTMLParser):
             self.capture = True
         if tag == "meta" and values.get("name") == "description":
             self.descriptions.append(values.get("content", ""))
+        if tag == "a" and "href" in values:
+            self.anchors.append(values)
 
     def handle_endtag(self, tag):
         if tag == "script":
@@ -36,6 +41,22 @@ class Metadata(HTMLParser):
 
 
 class BuildTest(unittest.TestCase):
+    def test_external_markdown_links(self):
+        spec = importlib.util.spec_from_file_location("portfolio_build", ROOT / "build.py")
+        builder = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(builder)
+        rendered = str(builder.render_markdown("[External](https://other.example/a) [Internal](/topics/) [Own](https://example.com/about/) [Protocol](//other.example/b) <script>alert(1)</script>", "https://example.com"))
+        parsed = Metadata()
+        parsed.feed(rendered)
+        links = {item["href"]: item for item in parsed.anchors}
+        for href in ("https://other.example/a", "//other.example/b"):
+            self.assertEqual(links[href].get("target"), "_blank")
+            self.assertTrue({"noopener", "noreferrer"}.issubset(links[href].get("rel", "").split()))
+            self.assertIn("opens in a new tab", links[href].get("aria-label", ""))
+        for href in ("/topics/", "https://example.com/about/"):
+            self.assertNotIn("target", links[href])
+        self.assertNotIn("<script>", rendered)
+
     def test_root_and_subpath(self):
         for base_path in ("/", "/portfolio/"):
             with self.subTest(base_path=base_path), tempfile.TemporaryDirectory() as temp:
@@ -87,6 +108,29 @@ class BuildTest(unittest.TestCase):
                             self.assertIn(f'href="{url}" target="_blank" rel="noopener noreferrer"', section)
                 self.assertIn("Some records appear in more than one group", patent_page)
                 self.assertIn("Patent source links open in a new tab", patent_page)
+                categories = {"publication": "publications", "talk": "talks", "reference": "references"}
+                consolidated = [item for item in records if item["type"] in categories]
+                for kind, route in categories.items():
+                    catalog = (output / route / "index.html").read_text(encoding="utf-8")
+                    self.assertIn('class="patent-related"', catalog)
+                    self.assertIn(f'href="{base_path}topics/', catalog)
+                    for item in (item for item in consolidated if item["type"] == kind):
+                        match = re.search(rf'<article class="asset-row" id="record-{re.escape(item["id"])}">(.*?)</article>', catalog, re.DOTALL)
+                        self.assertIsNotNone(match, item["id"])
+                        article = unescape(match.group(1))
+                        self.assertIn(item["title"], article)
+                        if item["summary"]:
+                            self.assertIn(item["summary"], article)
+                        if item.get("details"):
+                            self.assertIn(item["details"], article)
+                        if item["status"] == "in-progress":
+                            self.assertIn("In progress", article)
+                        if item["url"]:
+                            self.assertIn(f'href="{item["url"]}" target="_blank" rel="noopener noreferrer"', article)
+                        else:
+                            self.assertNotIn("<a ", article)
+                        for url in item.get("additionalUrls", []):
+                            self.assertIn(f'href="{url}" target="_blank" rel="noopener noreferrer"', article)
                 self.assertIn("clinical trials", (output / "projects" / "clinical-intelligence" / "index.html").read_text(encoding="utf-8"))
                 sitemap = ET.parse(output / "sitemap.xml")
                 locations = [entry.text for entry in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
@@ -98,15 +142,30 @@ class BuildTest(unittest.TestCase):
                     self.assertIn(f'content="0; url={target}"', redirect)
                     self.assertIn(f'href="{target}"', redirect)
                     self.assertNotIn(f'https://example.com{base_path}evidence/{item["id"]}/', locations)
-                ET.parse(output / "feed.xml")
+                for item in consolidated:
+                    redirect = (output / "evidence" / item["id"] / "index.html").read_text(encoding="utf-8")
+                    target = f'{base_path}{categories[item["type"]]}/#record-{item["id"]}'
+                    self.assertIn(f'content="0; url={target}"', redirect)
+                    self.assertIn(f'href="{target}"', redirect)
+                    self.assertNotIn(f'https://example.com{base_path}evidence/{item["id"]}/', locations)
+                feed = ET.parse(output / "feed.xml")
+                entries = feed.findall("{http://www.w3.org/2005/Atom}entry")
+                publication = next(entry for entry in entries if entry.find("{http://www.w3.org/2005/Atom}id").text.endswith("/evidence/pub-01/"))
+                self.assertEqual(publication.find("{http://www.w3.org/2005/Atom}link").get("href"), f"https://example.com{base_path}publications/#record-pub-01")
+                redirect_ids = {item["id"] for item in patents + consolidated}
                 for page in output.rglob("*.html"):
-                    if page.parent.parent.name == "evidence" and page.parent.name in {item["id"] for item in patents}:
+                    if page.parent.parent.name == "evidence" and page.parent.name in redirect_ids:
                         continue
                     metadata = Metadata()
                     metadata.feed(page.read_text(encoding="utf-8"))
                     self.assertEqual(len(metadata.json_ld), 1, str(page))
                     self.assertTrue(all(metadata.descriptions), str(page))
-                    self.assertNotRegex(page.read_text(encoding="utf-8"), rf'href="{re.escape(base_path)}evidence/pat-\d+/"')
+                    for anchor in metadata.anchors:
+                        url = urlparse(anchor["href"])
+                        if url.netloc and url.netloc.lower() != "example.com":
+                            self.assertEqual(anchor.get("target"), "_blank", str(page))
+                            self.assertTrue({"noopener", "noreferrer"}.issubset(anchor.get("rel", "").split()), str(page))
+                        self.assertNotIn(anchor["href"], {f'{base_path}evidence/{id}/' for id in redirect_ids}, str(page))
 
 
 if __name__ == "__main__":

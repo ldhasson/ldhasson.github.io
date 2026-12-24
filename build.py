@@ -16,11 +16,14 @@ import markdown
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from jsonschema import Draft202012Validator, FormatChecker
 from markupsafe import Markup
+from markdown.treeprocessors import Treeprocessor
 
 ROOT = Path(__file__).resolve().parent
 LABELS = {"publication": "Publications", "patent": "Patents", "talk": "Talks & demos", "writing": "Writing", "open-source": "Open source", "reference": "References"}
 ROUTES = {"publication": "publications/", "patent": "patents/", "talk": "talks/", "writing": "writing/", "open-source": "open-source/", "reference": "references/"}
 PATENT_GROUPS = (("ecommerce", "eCommerce"), ("workflows", "Workflows & BPM"), ("search", "Search"), ("web", "Web"))
+CONSOLIDATED_TYPES = frozenset(("publication", "talk", "reference"))
+DIRECT_SOURCE_TYPES = CONSOLIDATED_TYPES | {"patent"}
 HOME_CASE_LABELS = {"clinical-intelligence": "CAPSICOHEALTH / HEALTHCARE & LIFE SCIENCES", "agentic-systems": "CAPSENSA / AI GOVERNANCE & COMPLIANCE", "tilda": "DATA ARCHITECTURE", "ibm-commerce": "ENTERPRISE SYSTEMS"}
 HOME_CASE_SUMMARIES = {"agentic-systems": "Capabilities-first AI, security and compliance-focused automation for regulated environments."}
 HOME_CASE_PRIORITY = ("clinical-intelligence", "agentic-systems")
@@ -32,15 +35,41 @@ class Links(HTMLParser):
         super().__init__()
         self.urls = []
         self.canonicals = []
+        self.anchors = []
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
         if tag in ("a", "link") and "href" in values:
             self.urls.append(values["href"])
+        if tag == "a" and "href" in values:
+            self.anchors.append(values)
         if tag == "link" and values.get("rel") == "canonical":
             self.canonicals.append(values.get("href"))
         if tag == "img" and "src" in values:
             self.urls.append(values["src"])
+
+
+def is_external(url, base):
+    target, origin = urlparse(url), urlparse(base)
+    if not target.netloc or target.scheme not in ("", "http", "https"):
+        return False
+    return (target.scheme or origin.scheme, target.netloc.lower()) != (origin.scheme, origin.netloc.lower())
+
+
+def render_markdown(source, base):
+    class ExternalLinks(Treeprocessor):
+        def run(self, root):
+            for element in root.iter("a"):
+                if is_external(element.get("href", ""), base):
+                    element.set("target", "_blank")
+                    element.set("rel", "noopener noreferrer")
+                    label = element.get("aria-label") or "".join(element.itertext())
+                    element.set("aria-label", f"{label} (opens in a new tab)")
+            return root
+
+    renderer = markdown.Markdown()
+    renderer.treeprocessors.register(ExternalLinks(renderer), "external-links", 5)
+    return Markup(renderer.convert(escape(source)))
 
 
 def load_data():
@@ -96,6 +125,7 @@ def main():
     topics = {topic["id"]: topic for topic in data["topics"]}
     assets = {asset["id"]: asset for asset in data["assets"]}
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html", "xml"]), undefined=StrictUndefined)
+    env.filters["source_host"] = lambda url: urlparse(url).hostname or "source"
     template = env.get_template("page.html")
     redirect_template = env.get_template("redirect.html")
     link = lambda path: args.base_path + path.lstrip("/")
@@ -112,7 +142,7 @@ def main():
             {"@type": "WebSite", "@id": base + link("") + "#website", "url": base + link(""), "name": "Laurent Hasson — Technical Portfolio", "author": {"@id": person_id}},
             {"@type": "WebPage", "@id": canonical + "#webpage", "url": canonical, "name": title, "description": description, "isPartOf": {"@id": base + link("") + "#website"}}
         ]}
-        pages[route] = template.render(title=title, description=description, canonical=canonical, structured=structured, profile=profile, link=link, labels=LABELS, category_routes=ROUTES, kind=kind, **context)
+        pages[route] = template.render(title=title, description=description, canonical=canonical, structured=structured, profile=profile, link=link, labels=LABELS, category_routes=ROUTES, kind=kind, direct_source_types=DIRECT_SOURCE_TYPES, consolidated_types=CONSOLIDATED_TYPES, **context)
 
     page("", profile["name"], profile["description"], "home", cases=prioritize(data["caseStudies"], HOME_CASE_PRIORITY), topics=prioritize(data["topics"], HOME_TOPIC_PRIORITY), home_case_labels=HOME_CASE_LABELS, home_case_summaries=HOME_CASE_SUMMARIES)
     page("about/", "About", "The career and approach of engineer and architect Laurent Hasson.", "about")
@@ -120,14 +150,18 @@ def main():
     page("projects/", "Selected work", "Architectural case studies in data, AI, healthcare and commerce.", "projects", cases=data["caseStudies"])
     for case in data["caseStudies"]:
         # Escape source Markdown before conversion: raw HTML is not an allowed authoring feature.
-        body = Markup(markdown.markdown(escape(case["body"])))
+        body = render_markdown(case["body"], base)
         page(f"projects/{case['id']}/", case["title"], case["summary"], "case", item=case, body=body, related=[assets[id] for id in case["related"]])
     page("topics/", "Expertise", "Explore connected technical topics across the portfolio.", "topics", topics=data["topics"])
     for topic in data["topics"]:
         page(f"topics/{topic['id']}/", topic["title"], topic["description"], "topic", item=topic, cases=[case for case in data["caseStudies"] if topic["id"] in case["topics"]], items=[item for item in data["assets"] if topic["id"] in item["topics"]])
-    page("evidence/", "The library", "A source-linked catalog of research, writing, patents, talks and software.", "library", heading="All records", items=data["assets"])
+    page("evidence/", "The library", "A source-linked catalog of research, writing, patents, talks and software.", "library", heading="All records", items=data["assets"], catalog_type=None)
     for kind, label in LABELS.items():
         items = [item for item in data["assets"] if item["type"] == kind]
+        item_ids = {item["id"] for item in items}
+        item_topics = {topic for item in items for topic in item["topics"]}
+        category_topics = [topic for topic in data["topics"] if topic["id"] in item_topics]
+        category_cases = [case for case in data["caseStudies"] if item_ids.intersection(case["related"])]
         patent_groups = []
         if kind == "patent":
             for group_id, title in PATENT_GROUPS:
@@ -137,12 +171,16 @@ def main():
                 patent_groups.append({"id": group_id, "title": title, "items": group_items,
                                       "topics": [topic for topic in data["topics"] if topic["id"] in group_topics],
                                       "cases": [case for case in data["caseStudies"] if group_ids.intersection(case["related"])]})
-        page(ROUTES[kind], label, f"Explore {label.lower()} in Laurent Hasson's technical portfolio.", "library", heading=label, items=items, patent_groups=patent_groups)
+        page(ROUTES[kind], label, f"Explore {label.lower()} in Laurent Hasson's technical portfolio.", "library", heading=label, items=items, patent_groups=patent_groups, catalog_type=kind, category_topics=category_topics, category_cases=category_cases)
     for item in data["assets"]:
         route = f"evidence/{item['id']}/"
         if item["type"] == "patent":
             target = link(f"patents/#patents-{item['patentGroups'][0]}-{item['id']}")
-            redirects[route] = redirect_template.render(target=target, canonical=base + link("patents/"))
+            redirects[route] = redirect_template.render(target=target, canonical=base + link("patents/"), label="the patent listing")
+        elif item["type"] in CONSOLIDATED_TYPES:
+            category = ROUTES[item["type"]]
+            target = link(f"{category}#record-{item['id']}")
+            redirects[route] = redirect_template.render(target=target, canonical=base + link(category), label=LABELS[item["type"]].lower())
         else:
             page(route, item["title"], item.get("summary") or f"{LABELS[item['type']]} in Laurent Hasson's technical portfolio.", "asset", item=item, item_topics=[topics[id] for id in item["topics"]], related_cases=[case for case in data["caseStudies"] if item["id"] in case["related"]])
 
@@ -176,8 +214,9 @@ def main():
             if item["type"] not in ("publication", "writing") or item.get("status") == "in-progress" or not item.get("year"):
                 continue
             entry = ET.SubElement(feed, f"{{{atom}}}entry")
-            url = base + link(f"evidence/{item['id']}/")
-            for tag, text in (("title", item["title"]), ("id", url), ("updated", now), ("summary", item.get("summary") or item["title"])):
+            entry_id = base + link(f"evidence/{item['id']}/")
+            url = base + link(f"{ROUTES[item['type']]}#record-{item['id']}") if item["type"] in CONSOLIDATED_TYPES else entry_id
+            for tag, text in (("title", item["title"]), ("id", entry_id), ("updated", now), ("summary", item.get("summary") or item["title"])):
                 ET.SubElement(entry, f"{{{atom}}}{tag}").text = text
             ET.SubElement(entry, f"{{{atom}}}link", href=url)
         ET.ElementTree(feed).write(staging / "feed.xml", encoding="utf-8", xml_declaration=True)
@@ -189,6 +228,9 @@ def main():
             if len(parsed.canonicals) != 1 or parsed.canonicals[0] in canonical_seen:
                 raise ValueError(f"Missing or duplicate canonical on {route}")
             canonical_seen.add(parsed.canonicals[0])
+            for anchor in parsed.anchors:
+                if is_external(anchor["href"], base) and (anchor.get("target") != "_blank" or not {"noopener", "noreferrer"}.issubset(anchor.get("rel", "").split())):
+                    raise ValueError(f"External link must open safely in a new tab on {route}: {anchor['href']}")
             for url in parsed.urls:
                 if not url.startswith(args.base_path) or url.startswith("//"):
                     continue
