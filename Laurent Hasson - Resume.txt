@@ -1,0 +1,54 @@
+Executive profile
+At heart, I am a software engineer who architects and builds complex, large-scale systems driven by business objectives. As a Chief Architect and CTO in enterprises and startups, I combine business, data, technology and product strategy with hands-on engineering, continuing to design and write software every day with my teams.
+My technical foundations are in operating systems, compilers, programming languages and databases. I am drawn to emerging technologies, immersing myself in new domains and questioning established approaches. Having worked with applied AI since 2010, my current focus includes agentic architectures, AI reliability, governance and economics. As AI expands what we can build, deciding what to build becomes increasingly strategic.
+Co-founded 3 technology companies, named inventor on 20+ patent applications, published research papers and created 5 software frameworks and libraries. Extensive international engineering and business experience.
+Professional experience
+CTO & Co-Founder, CapSensa, New York, 2025-present
+Co-founded CapSensa to generalize agentic AI infrastructure originally developed at CapsicoHealth, bringing the technology to a broader enterprise market.
+Architected and built a capabilities-first platform composing deterministic data, knowledge and operational capabilities into agentic workflows. Applied software engineering disciplines to non-deterministic systems, including agent design patterns, compile-time control flow validation, repeatable benchmarking and runtime monitoring of quality, cost and performance. Evolved architectures toward simpler agent compositions with integrated validation, security and governance.
+Research demonstrated 100% consistency across repeated literature screening runs on 1,000 documents (European Heart Journal - Digital Health, 2026). A separate team project achieved a 91% reduction in token consumption through workflow optimization and deterministic processing (IEEE BIBM UGHS, 2026).
+Advised financial services firms on agentic architectures, RAG and enterprise security. Developing secure research sandboxes and agentic automation for data quality, compliance and regulated business processes.
+Co-Founder & CTO, CapsicoHealth, New York, 2016-present
+Co-founded CapsicoHealth to build large-scale data and AI systems for healthcare and life sciences. Lead technology and product strategy, data acquisition, architecture, engineering and customer engagements.
+Led data acquisition strategy, including data selection and vetting, commercial claims partnerships, CMS Medicare/Medicaid data acquisition and public data licensing requirements. Established secure data environments for hospital partnerships, addressing contractual obligations and data governance.
+Architected and built an analytics infrastructure covering 200M+ patients, 20B longitudinal records and trillions of data points, integrating dozens of heterogeneous datasets with complex data quality, de-identification and semantic normalization requirements. Enabled complex cohort construction in minutes and sub-second interactive longitudinal analysis. Helped customers achieve tens of millions of dollars in new revenue through patient journey and referral network optimization. Automated transitions of care during COVID and identified patterns contributing to claims denials. Created learning experiences over our products and data to help hospitals in the US, Europe and India adopt AI in healthcare.
+Created TILDA, an open-source, model-driven data architecture framework spanning PostgreSQL, SQL Server and BigQuery, automating code gen and schema evolution, maintaining architectural consistency over nearly a decade. TILDA was used in customer projects, including a FHIR-based enterprise warehouse.
+Evolved our platform from predictive analytics and NLP to knowledge graphs, LLMs and agentic AI. Applied healthcare domain expertise to develop compliant training datasets for model fine-tuning, bridging the gap between clinical data, medical knowledge and data science. Combined formal data modeling with AI-assisted engineering, enabling a team of 3 to deliver more than our previous team of 8.
+Built and worked alongside engineering teams across the US, Europe and India. Led the company's SOC 2 Type II program, achieving annual attestations since 2018 and establishing stringent governance and security processes for sensitive government and private healthcare data.
+360Fresh / The Advisory Board Company, Texas, 2010-2015
+Co-founded 360Fresh in late 2009, taking on active CTO responsibilities in early 2010 alongside my BlackBerry role. Architected and built a low-latency, event-driven predictive AI platform processing real-time electronic medical record (EMR) data with a team of 10 engineers. Developed data compaction and hybrid NLP techniques, achieving end-to-end patient risk profiling in the low hundreds of milliseconds, including logging and auditing, while reducing integration and operational overhead.
+360Fresh was acquired by The Advisory Board Company in late 2012 at 12� revenue. Continued as Managing Director, expanding enterprise deployments and predictive models for real-time sepsis identification and oncology end-of-life decision support.
+Director, Web Standards and Developer Ecosystem, RIM / BlackBerry, United States & Canada, 2010-2012
+Led technology strategy and architecture within BlackBerry's Web Platform group, spanning WebKit, WebWorks, Ripple and mobile web frameworks. Drove open-source adoption, working with legal and engineering teams to establish licensing policies, adopt the Apache 2.0 license and open-source web platform assets. Represented BlackBerry internationally through conference keynotes, technical presentations, hackathons and direct engagement with developer communities.
+Collaborated with Google, Mozilla, IBM and the Dojo, jQuery Mobile and PhoneGap/Cordova communities to advance HTML5 and CSS3 adoption, browser performance and developer experience. Created AliceJS and ZoeJS to explore emerging mobile web capabilities.
+Chief Architect (Senior Technical Staff Member), IBM, Toronto & New York, 1996-2010
+Joined IBM in Toronto as lead developer for Net.Commerce V1, becoming Chief Architect within 1 year. Built early C/C++ server-side web infrastructure with thread and socket pooling, stateless request handlers and resource-oriented URLs. Moved to IBM's Thomas J. Watson Research Center in 1998, broadening responsibilities across technology strategy, product development and customer engagements.
+Architected B2B and B2C commerce platforms, configurable trading mechanisms and state-machine-based business processes. Led international engineering teams delivering WebSphere Commerce Marketplace Edition in under 9 months across 9 languages, generating $12M in its first 3 months against a $3M expectation.
+Led enterprise search architecture around Apache Lucene and Solr, combining full-text and attribute-based search and developing enterprise relevance-ranking techniques.
+Architected reusable infrastructure for WebSphere Portal, Lotus Connections and Lotus Quickr, combining Eclipse data-modeling and synchronization principles with AJAX and Dojo to enable rich, event-driven web applications.
+Technical Expertise
+Systems: Distributed systems, event-driven architectures, real-time processing, multi-tenancy, model-driven engineering, enterprise integration.
+Data: Large-scale analytics, relational databases, cloud data warehouses, information retrieval, full-text search, ontologies, knowledge graphs.
+AI: Predictive analytics, NLP, LLMs, agentic architectures, RAG, MCP, A2A, evaluation, benchmarking, AI-assisted engineering.
+Engineering: Java, Python, JavaScript/VanillaJS, C/C++, SQL, HTML/CSS, PostgreSQL, SQL Server, BigQuery, GCP, Azure, AWS, OCI.
+Security: SOC 2 Type II, data governance, privacy engineering, de-identification, access control.
+Intellectual Property & Open Source
+Named inventor on 20+ patent applications spanning business process orchestration, enterprise search, formal data modeling, distributed web architectures, accessibility and visualization.
+Creator of TILDA (model-driven data architecture), WANDA (multi-tenant web infrastructure), FloriaJS (VanillaJS component framework), AliceJS (CSS animation) and ZoeJS (motion-based gaming controls).
+Contributed to Postgres, Apache Lucene, Solr, Dojo, jQuery Mobile and PhoneGap/Cordova ecosystems.
+Selected Publications
+* Automated full-text screening and accelerated reviews using large language models with context-aware agents: an exploratory analysis in biomarker research - European Heart Journal - Digital Health, 2026.
+* Combining Weather and Pollution Indicators with Insurance Claims for Identifying and Predicting Asthma Prevalence and Hospitalizations - IHIET-AI, Springer, 2021.
+* A platform for business-to-business sell-side, private exchanges and marketplaces - IBM Systems Journal, 2002.
+Education
+Brown University - M.S., Computer Science, with honors
+New York University - B.A., Computer Science; minor in Mathematics, with honors
+Additional Background
+Fluent in French and English. Completed 1 year of French military service as Caporal-Chef, participating in the final 2 NATO REFORGER exercises (1992-1993).
+Independent filmmaking and music composition. Writer, director, producer and soundtrack composer of Time Flies, an unfinished feature-length animation project, also managing casting and audio production.
+
+Laurent Hasson	CTO � Chief Architect � Technology Entrepreneur
+2026-12
+GitHub: https://ldhasson.github.io/
+LinkedIn: https://www.linkedin.com/in/laurenthasson/
+

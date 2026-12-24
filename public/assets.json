@@ -1,0 +1,863 @@
+[
+  {
+    "id": "idx-01",
+    "type": "reference",
+    "title": "LinkedIn professional profile",
+    "url": "https://www.linkedin.com/in/laurenthasson/",
+    "topics": [
+      "web"
+    ],
+    "year": "",
+    "status": "",
+    "summary": ""
+  },
+  {
+    "id": "idx-02",
+    "type": "reference",
+    "title": "CapsicoHealth newsroom",
+    "url": "https://www.capsicohealth.com/news.html",
+    "topics": [
+      "clinical-ai"
+    ],
+    "year": "",
+    "status": "",
+    "summary": ""
+  },
+  {
+    "id": "idx-03",
+    "type": "reference",
+    "title": "CapsicoHealth product overview",
+    "url": "https://capsicohealth.com/products.html",
+    "topics": [
+      "clinical-ai",
+      "data-architecture"
+    ],
+    "year": "",
+    "status": "",
+    "summary": ""
+  },
+  {
+    "id": "idx-04",
+    "type": "reference",
+    "title": "CapsicoHealth life sciences",
+    "url": "https://capsicohealth.com/life-sciences.html",
+    "topics": [
+      "clinical-ai"
+    ],
+    "year": "",
+    "status": "",
+    "summary": ""
+  },
+  {
+    "id": "idx-05",
+    "type": "reference",
+    "title": "TILDA repository index",
+    "url": "https://github.com/CapsicoHealth/Tilda",
+    "topics": [
+      "data-architecture"
+    ],
+    "year": "",
+    "status": "",
+    "summary": ""
+  },
+  {
+    "id": "idx-06",
+    "type": "reference",
+    "title": "Patent index: Laurent Hasson",
+    "url": "https://patents.justia.com/inventor/laurent-hasson",
+    "topics": [
+      "commerce"
+    ],
+    "year": "",
+    "status": "",
+    "summary": ""
+  },
+  {
+    "id": "idx-07",
+    "type": "reference",
+    "title": "Patent index: Laurent D. Hasson",
+    "url": "https://patents.justia.com/inventor/laurent-d-hasson",
+    "topics": [
+      "commerce"
+    ],
+    "year": "",
+    "status": "",
+    "summary": ""
+  },
+  {
+    "id": "idx-08",
+    "type": "reference",
+    "title": "Patent index: Laurent David Hasson",
+    "url": "https://patents.justia.com/inventor/laurent-david-hasson",
+    "topics": [
+      "commerce"
+    ],
+    "year": "",
+    "status": "",
+    "summary": ""
+  },
+  {
+    "id": "idx-09",
+    "type": "reference",
+    "title": "Google Patents inventor search",
+    "url": "https://patents.google.com/?inventor=Laurent+Hasson",
+    "topics": [
+      "commerce"
+    ],
+    "year": "",
+    "status": "",
+    "summary": ""
+  },
+  {
+    "id": "idx-10",
+    "type": "reference",
+    "title": "CapSensa corporate site and product pages",
+    "status": "in-progress",
+    "topics": [
+      "agentic-ai"
+    ],
+    "year": "",
+    "summary": "",
+    "url": ""
+  },
+  {
+    "id": "pub-01",
+    "type": "publication",
+    "title": "Automated full-text screening and accelerated reviews using large language models with context-aware agents: an exploratory analysis in biomarker research",
+    "url": "https://doi.org/10.1093/ehjdh/ztag070",
+    "additionalUrls": [
+      "https://pubmed.ncbi.nlm.nih.gov/42182048/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13193579/"
+    ],
+    "year": "2026",
+    "summary": "Co-authored research published in European Heart Journal – Digital Health. The study evaluates literature screening against human reference standards.",
+    "details": "The published study describes a corpus of 5,405 selected publications and evaluates model-assisted screening against human reference standards. Reported validation sensitivity was 91.4% and specificity 53.2%; repeated runs on a batch of 1,000 documents were consistent. Consistency across runs is distinct from accuracy. Laurent Hasson is a co-author; see the paper for the complete author list and study limitations.",
+    "topics": [
+      "agentic-ai",
+      "clinical-ai",
+      "search"
+    ],
+    "status": ""
+  },
+  {
+    "id": "pub-02",
+    "type": "publication",
+    "title": "Cost-Sensitive Multi-Agent Workflow for Oncology Data Extraction and AI-Driven Validation",
+    "url": "https://bibm2026-hs.github.io/BIBM2026_UGHS_schedule.html",
+    "additionalUrls": [
+      "https://www.linkedin.com/pulse/building-controlled-agentic-workflow-public-oncology-data-agimc/"
+    ],
+    "year": "2026",
+    "status": "in-progress",
+    "summary": "Listed in the IEEE BIBM 2026 UGHS program. Proceedings and final publication details are being verified; Laurent is a co-author.",
+    "details": "The program lists Gayathri Vunnava, Laurent Hasson, Shloke Meresh and Jakka Sairamesh as authors. A companion technical article describes a four-record experiment in which token use fell from 287,143 to 25,071 after redesign, with all four requested records validated. This is a scoped team experiment, not a production-wide benchmark. The presenter and final proceedings status are being verified.",
+    "topics": [
+      "agentic-ai",
+      "clinical-ai"
+    ]
+  },
+  {
+    "id": "pub-03",
+    "type": "publication",
+    "title": "A platform for business-to-business sell-side, private exchanges and marketplaces",
+    "url": "https://research.ibm.com/publications/a-platform-for-business-to-business-sell-side-private-exchanges-and-marketplaces",
+    "additionalUrls": [
+      "https://dblp1.uni-trier.de/db/journals/ibmsj/ibmsj41.html"
+    ],
+    "year": "2002",
+    "summary": "Co-authored IBM Systems Journal paper on configurable trading and marketplaces.",
+    "details": "Authors: Jakka Sairamesh, Rakesh Mohan, Manoj Kumar, Laurent D. Hasson and Craig Bender. Published in IBM Systems Journal, volume 41, number 2. The paper discusses configurable trading mechanisms, catalogs, process orchestration and marketplaces.",
+    "topics": [
+      "commerce"
+    ],
+    "status": ""
+  },
+  {
+    "id": "pub-04",
+    "type": "publication",
+    "title": "Combining Weather and Pollution Indicators with Insurance Claims for Identifying and Predicting Asthma Prevalence and Hospitalizations",
+    "url": "https://www.researchgate.net/publication/350919437_Combining_Weather_and_Pollution_Indicators_with_Insurance_Claims_for_Identifying_and_Predicting_Asthma_Prevalence_and_Hospitalizations",
+    "year": "2021",
+    "status": "in-progress",
+    "summary": "Research record; full bibliographic details and contribution are being verified.",
+    "topics": [
+      "clinical-ai",
+      "data-architecture"
+    ]
+  },
+  {
+    "id": "pub-05",
+    "type": "publication",
+    "title": "Real-time EMR and sepsis risk research",
+    "status": "in-progress",
+    "summary": "Research and evaluation records are being collected.",
+    "topics": [
+      "clinical-ai"
+    ],
+    "year": "",
+    "url": ""
+  },
+  {
+    "id": "pub-06",
+    "type": "publication",
+    "title": "Social determinants of health and value-based care",
+    "status": "in-progress",
+    "summary": "Publication details are being collected.",
+    "topics": [
+      "clinical-ai"
+    ],
+    "year": "",
+    "url": ""
+  },
+  {
+    "id": "pub-07",
+    "type": "publication",
+    "title": "Additional IBM web and commerce research",
+    "status": "in-progress",
+    "summary": "Historical bibliography is being assembled.",
+    "topics": [
+      "commerce",
+      "web"
+    ],
+    "year": "",
+    "url": ""
+  },
+  {
+    "id": "pub-08",
+    "type": "publication",
+    "title": "Additional iCARE4CVD research and project material",
+    "status": "in-progress",
+    "summary": "Additional contributions and sources are being documented.",
+    "topics": [
+      "clinical-ai"
+    ],
+    "year": "",
+    "url": ""
+  },
+  {
+    "id": "wr-01",
+    "type": "writing",
+    "title": "Are we tracking the right metrics for consuming AI coding agents?",
+    "url": "https://www.linkedin.com/pulse/we-tracking-right-metrics-consuming-ai-coding-agents-laurent-hasson-u6ymc/",
+    "topics": [
+      "agentic-ai"
+    ],
+    "year": "",
+    "status": "",
+    "summary": ""
+  },
+  {
+    "id": "wr-02",
+    "type": "writing",
+    "title": "Data Quality & Compliance In The Age Of AI",
+    "url": "https://www.linkedin.com/pulse/data-quality-compliance-age-ai-capsicohealth-u88ne/",
+    "summary": "CapsicoHealth article on data quality, compliance and governed analytics.",
+    "topics": [
+      "agentic-ai",
+      "data-architecture"
+    ],
+    "year": "",
+    "status": ""
+  },
+  {
+    "id": "wr-03",
+    "type": "writing",
+    "title": "Legal and Technical Barriers for Setting up Compliant IT Sandboxes for Medical Research",
+    "url": "https://www.linkedin.com/pulse/legal-technical-barriers-setting-up-compliant-sandboxes-of7ic/",
+    "topics": [
+      "clinical-ai",
+      "data-architecture"
+    ],
+    "year": "",
+    "status": "",
+    "summary": ""
+  },
+  {
+    "id": "wr-04",
+    "type": "writing",
+    "title": "Agents Need Help From Formal Foundations",
+    "url": "https://www.linkedin.com/pulse/agents-need-help-from-formal-foundations-capsicohealth-x08ic/",
+    "summary": "CapsicoHealth article on formal semantics, ontologies and deterministic tools in agentic workflows.",
+    "topics": [
+      "agentic-ai",
+      "data-architecture"
+    ],
+    "year": "",
+    "status": ""
+  },
+  {
+    "id": "wr-05",
+    "type": "talk",
+    "title": "Capabilities-first approach: demonstration, part 1",
+    "url": "https://www.linkedin.com/posts/laurenthasson_ai-capabilitiesfirst-agents-ugcPost-7506115972085202944-mlh5/",
+    "topics": [
+      "agentic-ai"
+    ],
+    "year": "",
+    "status": "",
+    "summary": ""
+  },
+  {
+    "id": "wr-06",
+    "type": "talk",
+    "title": "Agentic testing and benchmarking: demonstration, part 2",
+    "url": "https://www.linkedin.com/posts/laurenthasson_so-here-is-my-part-2-of-3-showing-you-what-ugcPost-7507837616533274624-QfXb/",
+    "topics": [
+      "agentic-ai"
+    ],
+    "year": "",
+    "status": "",
+    "summary": ""
+  },
+  {
+    "id": "wr-07",
+    "type": "writing",
+    "title": "Building a Controlled Agentic Workflow for Public Oncology Data",
+    "url": "https://www.linkedin.com/pulse/building-controlled-agentic-workflow-public-oncology-data-agimc/",
+    "topics": [
+      "agentic-ai",
+      "clinical-ai"
+    ],
+    "year": "",
+    "status": "",
+    "summary": ""
+  },
+  {
+    "id": "wr-08",
+    "type": "writing",
+    "title": "3D Cubes for AliceJS, Part 2",
+    "url": "https://openbbnews.wordpress.com/2012/10/10/alice-3dcube-2/",
+    "year": "2012",
+    "topics": [
+      "web"
+    ],
+    "status": "",
+    "summary": ""
+  },
+  {
+    "id": "wr-09",
+    "type": "writing",
+    "title": "FaceClient components and portlet programming articles",
+    "status": "in-progress",
+    "summary": "Historical articles and attribution are being documented.",
+    "topics": [
+      "web"
+    ],
+    "year": "",
+    "url": ""
+  },
+  {
+    "id": "talk-01",
+    "type": "talk",
+    "title": "RIM to app developers: Say no to Native Is Better Syndrome",
+    "url": "https://www.theguardian.com/technology/appsblog/2012/mar/19/blackberry-web-apps",
+    "year": "2012",
+    "summary": "Independent coverage of a London Web Summit keynote.",
+    "topics": [
+      "web"
+    ],
+    "status": ""
+  },
+  {
+    "id": "talk-02",
+    "type": "talk",
+    "title": "Tricks and hacks for a more native feel in a mobile browser",
+    "url": "https://confpad.io/conferences/mobilism-2012/tricks-and-hacks-for-a-more-native-feel-in-a-mobile-browser",
+    "year": "2012",
+    "topics": [
+      "web"
+    ],
+    "status": "",
+    "summary": ""
+  },
+  {
+    "id": "talk-03",
+    "type": "talk",
+    "title": "AliceJS: CSS animations for apps & games",
+    "url": "https://asyncjs.com/alice/index.html",
+    "year": "2012",
+    "topics": [
+      "web"
+    ],
+    "status": "",
+    "summary": ""
+  },
+  {
+    "id": "talk-04",
+    "type": "talk",
+    "title": "IEEE BIBM 2026 UGHS symposium",
+    "url": "https://bibm2026-hs.github.io/BIBM2026_UGHS_schedule.html",
+    "year": "2026",
+    "status": "in-progress",
+    "summary": "Program listing for co-authored research; presenter details are being verified.",
+    "topics": [
+      "agentic-ai",
+      "clinical-ai"
+    ]
+  },
+  {
+    "id": "talk-05",
+    "type": "talk",
+    "title": "BlackBerry DevCon talks and developer events",
+    "status": "in-progress",
+    "topics": [
+      "web"
+    ],
+    "year": "",
+    "summary": "",
+    "url": ""
+  },
+  {
+    "id": "talk-06",
+    "type": "talk",
+    "title": "CapsicoHealth conferences and scientific workshops",
+    "status": "in-progress",
+    "topics": [
+      "clinical-ai"
+    ],
+    "year": "",
+    "summary": "",
+    "url": ""
+  },
+  {
+    "id": "ref-01",
+    "type": "reference",
+    "title": "BlackBerry WebWorks platform announcement",
+    "url": "https://www.sec.gov/Archives/edgar/data/1070235/000107023510000036/pr102710.htm",
+    "year": "2010",
+    "summary": "Corporate announcement documenting platform and ecosystem context.",
+    "topics": [
+      "web"
+    ],
+    "status": ""
+  },
+  {
+    "id": "ref-02",
+    "type": "reference",
+    "title": "Announcing jQuery Mobile 1.0",
+    "url": "https://blog.jquerymobile.com/2011/11/16/announcing-jquery-mobile-1-0/",
+    "year": "2011",
+    "summary": "Acknowledges Laurent among contributors and supporters.",
+    "topics": [
+      "web"
+    ],
+    "status": ""
+  },
+  {
+    "id": "ref-03",
+    "type": "reference",
+    "title": "jQuery Mobile 1.1.0 acknowledgment",
+    "status": "in-progress",
+    "topics": [
+      "web"
+    ],
+    "year": "",
+    "summary": "",
+    "url": ""
+  },
+  {
+    "id": "oss-01",
+    "type": "open-source",
+    "title": "TILDA",
+    "url": "https://github.com/CapsicoHealth/Tilda",
+    "summary": "Model-driven data architecture, code generation and schema evolution. Created by Laurent Hasson.",
+    "topics": [
+      "data-architecture"
+    ],
+    "year": "",
+    "status": ""
+  },
+  {
+    "id": "oss-02",
+    "type": "open-source",
+    "title": "Wanda",
+    "url": "https://github.com/CapsicoHealth/Wanda",
+    "summary": "Multi-tenant web infrastructure framework created by Laurent Hasson.",
+    "topics": [
+      "web"
+    ],
+    "year": "",
+    "status": ""
+  },
+  {
+    "id": "oss-03",
+    "type": "open-source",
+    "title": "AliceJS",
+    "url": "https://asyncjs.com/alice/index.html",
+    "summary": "CSS animation library created by Laurent Hasson; repository history is being documented.",
+    "topics": [
+      "web"
+    ],
+    "year": "",
+    "status": ""
+  },
+  {
+    "id": "oss-04",
+    "type": "open-source",
+    "title": "ZoeJS",
+    "status": "in-progress",
+    "summary": "Motion-based gaming controls created by Laurent Hasson; canonical repository and history are being documented.",
+    "topics": [
+      "web"
+    ],
+    "year": "",
+    "url": ""
+  },
+  {
+    "id": "oss-05",
+    "type": "open-source",
+    "title": "FloriaJS",
+    "url": "https://github.com/CapsicoHealth/FloriaJS",
+    "summary": "Vanilla JavaScript component framework created by Laurent Hasson.",
+    "topics": [
+      "web"
+    ],
+    "year": "",
+    "status": ""
+  },
+  {
+    "id": "oss-06",
+    "type": "open-source",
+    "title": "Apache Lucene",
+    "status": "in-progress",
+    "summary": "Search ecosystem contributions and attribution are being documented.",
+    "topics": [
+      "search"
+    ],
+    "year": "",
+    "url": ""
+  },
+  {
+    "id": "oss-07",
+    "type": "open-source",
+    "title": "Apache Solr",
+    "status": "in-progress",
+    "summary": "Team contributions and Laurent's role are being documented.",
+    "topics": [
+      "search"
+    ],
+    "year": "",
+    "url": ""
+  },
+  {
+    "id": "oss-08",
+    "type": "open-source",
+    "title": "Apache Hadoop",
+    "status": "in-progress",
+    "summary": "Specific contributions are being documented.",
+    "topics": [
+      "data-architecture"
+    ],
+    "year": "",
+    "url": ""
+  },
+  {
+    "id": "oss-09",
+    "type": "open-source",
+    "title": "Dojo",
+    "status": "in-progress",
+    "summary": "Community collaboration and contributions are being documented.",
+    "topics": [
+      "web"
+    ],
+    "year": "",
+    "url": ""
+  },
+  {
+    "id": "oss-10",
+    "type": "open-source",
+    "title": "jQuery Mobile",
+    "url": "https://blog.jquerymobile.com/2011/11/16/announcing-jquery-mobile-1-0/",
+    "summary": "Laurent is acknowledged among contributors and supporters.",
+    "topics": [
+      "web"
+    ],
+    "year": "",
+    "status": ""
+  },
+  {
+    "id": "oss-11",
+    "type": "open-source",
+    "title": "PhoneGap / Apache Cordova",
+    "status": "in-progress",
+    "summary": "Community collaboration and contributions are being documented.",
+    "topics": [
+      "web"
+    ],
+    "year": "",
+    "url": ""
+  },
+  {
+    "id": "oss-12",
+    "type": "open-source",
+    "title": "PostgreSQL",
+    "status": "in-progress",
+    "summary": "Specific contributions are being documented.",
+    "topics": [
+      "data-architecture"
+    ],
+    "year": "",
+    "url": ""
+  },
+  {
+    "id": "oss-13",
+    "type": "open-source",
+    "title": "JJROM",
+    "status": "in-progress",
+    "summary": "Historical relational mapping framework; project details and licensing are being documented.",
+    "topics": [
+      "data-architecture"
+    ],
+    "year": "",
+    "url": ""
+  },
+  {
+    "id": "pat-01",
+    "type": "patent",
+    "title": "Composition of business processes across trading mechanisms",
+    "url": "https://patents.google.com/patent/US7689435B2/en",
+    "topics": [
+      "commerce"
+    ],
+    "year": "",
+    "status": "in-progress",
+    "summary": ""
+  },
+  {
+    "id": "pat-02",
+    "type": "patent",
+    "title": "Automatic state transitions in business-process state machines",
+    "url": "https://patents.google.com/patent/US20030050813A1/en",
+    "topics": [
+      "commerce"
+    ],
+    "year": "",
+    "status": "in-progress",
+    "summary": ""
+  },
+  {
+    "id": "pat-03",
+    "type": "patent",
+    "title": "Monitoring, tracing and auditing state-machine execution",
+    "url": "https://patents.google.com/patent/US20030050789A1/en",
+    "topics": [
+      "commerce"
+    ],
+    "year": "",
+    "status": "in-progress",
+    "summary": ""
+  },
+  {
+    "id": "pat-04",
+    "type": "patent",
+    "title": "Dynamic user groups and approvers in business processes",
+    "url": "https://patents.google.com/patent/US20030050820A1/en",
+    "topics": [
+      "commerce"
+    ],
+    "year": "",
+    "status": "in-progress",
+    "summary": ""
+  },
+  {
+    "id": "pat-05",
+    "type": "patent",
+    "title": "Dynamic resource allocation for enterprise search",
+    "url": "https://patents.google.com/patent/US7680763B2/en",
+    "topics": [
+      "search"
+    ],
+    "year": "",
+    "status": "in-progress",
+    "summary": ""
+  },
+  {
+    "id": "pat-06",
+    "type": "patent",
+    "title": "Security-aware search across independent applications",
+    "url": "https://patents.google.com/patent/US8938474B2/en",
+    "additionalUrls": [
+      "https://patents.google.com/patent/US9230083B2/en"
+    ],
+    "topics": [
+      "search"
+    ],
+    "year": "",
+    "status": "in-progress",
+    "summary": ""
+  },
+  {
+    "id": "pat-07",
+    "type": "patent",
+    "title": "Hierarchical seedlists for controlled crawling",
+    "url": "https://patents.google.com/patent/US10176258B2/en",
+    "topics": [
+      "search"
+    ],
+    "year": "",
+    "status": "in-progress",
+    "summary": ""
+  },
+  {
+    "id": "pat-08",
+    "type": "patent",
+    "title": "Metadata mapping across heterogeneous searchable content",
+    "url": "https://patents.google.com/patent/US20090006364A1/en",
+    "topics": [
+      "search"
+    ],
+    "year": "",
+    "status": "in-progress",
+    "summary": ""
+  },
+  {
+    "id": "pat-09",
+    "type": "patent",
+    "title": "Search across applications and associated annotations",
+    "url": "https://patents.google.com/patent/US8140507B2/en",
+    "topics": [
+      "search"
+    ],
+    "year": "",
+    "status": "in-progress",
+    "summary": ""
+  },
+  {
+    "id": "pat-10",
+    "type": "patent",
+    "title": "Unified search interfaces across application fields",
+    "url": "https://patents.google.com/patent/US20080177718A1/en",
+    "topics": [
+      "search"
+    ],
+    "year": "",
+    "status": "in-progress",
+    "summary": ""
+  },
+  {
+    "id": "pat-11",
+    "type": "patent",
+    "title": "Differentiated index-update frequencies",
+    "url": "https://patents.google.com/patent/US8838571B2/en",
+    "topics": [
+      "search"
+    ],
+    "year": "",
+    "status": "in-progress",
+    "summary": ""
+  },
+  {
+    "id": "pat-12",
+    "type": "patent",
+    "title": "Preserving formal models between server and browser-side objects",
+    "url": "https://patents.google.com/patent/US7480894B2/en",
+    "topics": [
+      "data-architecture",
+      "web"
+    ],
+    "year": "",
+    "status": "in-progress",
+    "summary": ""
+  },
+  {
+    "id": "pat-13",
+    "type": "patent",
+    "title": "Distributed session timeout management",
+    "url": "https://patents.google.com/patent/US9654544B2/en",
+    "topics": [
+      "web"
+    ],
+    "year": "",
+    "status": "in-progress",
+    "summary": ""
+  },
+  {
+    "id": "pat-14",
+    "type": "patent",
+    "title": "JavaScript resource management and internationalization",
+    "url": "https://patents.google.com/patent/US20060117257A1/en",
+    "topics": [
+      "web"
+    ],
+    "year": "",
+    "status": "in-progress",
+    "summary": ""
+  },
+  {
+    "id": "pat-15",
+    "type": "patent",
+    "title": "Interoperability between Eclipse Modeling Framework and non-EMF objects",
+    "url": "https://patents.google.com/patent/US7506303B2/en",
+    "topics": [
+      "data-architecture",
+      "web"
+    ],
+    "year": "",
+    "status": "in-progress",
+    "summary": ""
+  },
+  {
+    "id": "pat-16",
+    "type": "patent",
+    "title": "Separating markup and data in browser applications",
+    "url": "https://patents.google.com/patent/US8001456B2/en",
+    "topics": [
+      "web",
+      "data-architecture"
+    ],
+    "year": "",
+    "status": "in-progress",
+    "summary": ""
+  },
+  {
+    "id": "pat-17",
+    "type": "patent",
+    "title": "Selective updates of browser page elements",
+    "url": "https://patents.google.com/patent/US20080162488A1/en",
+    "topics": [
+      "web"
+    ],
+    "year": "",
+    "status": "in-progress",
+    "summary": ""
+  },
+  {
+    "id": "pat-18",
+    "type": "patent",
+    "title": "Accessible role and state information in HTML",
+    "url": "https://patents.google.com/patent/US7895570B2/en",
+    "topics": [
+      "web"
+    ],
+    "year": "",
+    "status": "in-progress",
+    "summary": ""
+  },
+  {
+    "id": "pat-19",
+    "type": "patent",
+    "title": "Visualizing patterns in change-tracking information",
+    "url": "https://patents.google.com/patent/US8024214B2/en",
+    "additionalUrls": [
+      "https://patents.google.com/patent/US8160910B2/en"
+    ],
+    "topics": [
+      "web"
+    ],
+    "year": "",
+    "status": "in-progress",
+    "summary": ""
+  },
+  {
+    "id": "pat-20",
+    "type": "patent",
+    "title": "Keyboard navigation of hierarchical UI components",
+    "url": "https://patents.google.com/patent/US7844637B2/en",
+    "topics": [
+      "web"
+    ],
+    "year": "",
+    "status": "in-progress",
+    "summary": ""
+  }
+]

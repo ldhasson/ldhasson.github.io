@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}{% if title != profile.name %} | {{ profile.name }}{% endif %}</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ profile.avatar }}">
+  <meta name="theme-color" content="#101923">
+  <link rel="stylesheet" href="{{ link('assets/style.css') }}">
+  <link rel="alternate" type="application/atom+xml" title="Portfolio updates" href="{{ link('feed.xml') }}">
+  <script type="application/ld+json">{{ structured | tojson }}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ link('') }}" aria-label="Laurent Hasson, home"><span class="brand-mark">LH<span>.</span></span><span class="brand-name">Laurent Hasson<small>ENGINEERING &amp; ARCHITECTURE</small></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="{{ link('projects/') }}">Selected work</a><a href="{{ link('topics/') }}">Expertise</a><a href="{{ link('evidence/') }}">Library</a><a href="{{ link('about/') }}">About</a><a class="nav-contact" href="{{ link('contact/') }}">Get in touch <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">{% block content %}{% endblock %}</main>
+  <footer class="site-footer"><div class="container footer-inner"><div><a class="footer-name" href="{{ link('') }}">Laurent Hasson<span>.</span></a><p>Thoughtful engineering for complex problems.</p></div><div class="footer-links"><a href="{{ link('evidence/') }}">Explore the library</a><a href="{{ profile.linkedin }}">LinkedIn ↗</a><a href="{{ link('contact/') }}">Contact</a></div></div><div class="container footer-bottom"><span>© 2026 Laurent Hasson</span><span>Built for curiosity and longevity.</span></div></footer>
+</body>
+</html>
