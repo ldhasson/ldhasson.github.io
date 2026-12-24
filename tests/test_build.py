@@ -41,6 +41,19 @@ class Metadata(HTMLParser):
 
 
 class BuildTest(unittest.TestCase):
+    def test_theme_contrast(self):
+        css = (ROOT / "static" / "style.css").read_text(encoding="utf-8")
+        variables = dict(re.findall(r"--(bg|muted|text|accent):(#\w{6})", css))
+
+        def luminance(color):
+            rgb = [int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+            linear = [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in rgb]
+            return sum(value * weight for value, weight in zip(linear, (0.2126, 0.7152, 0.0722)))
+
+        for foreground, background in ((variables["text"], variables["bg"]), (variables["muted"], "#1b304d"), (variables["accent"], "#203a60"), ("#101c30", variables["accent"]), ("#101c30", "#c9dcff"), ("#dce9fc", "#17283f")):
+            light, dark = sorted((luminance(foreground), luminance(background)), reverse=True)
+            self.assertGreaterEqual((light + 0.05) / (dark + 0.05), 4.5, (foreground, background))
+
     def test_external_markdown_links(self):
         spec = importlib.util.spec_from_file_location("portfolio_build", ROOT / "build.py")
         builder = importlib.util.module_from_spec(spec)
